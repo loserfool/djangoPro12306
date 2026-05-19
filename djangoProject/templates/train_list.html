@@ -1,0 +1,56 @@
+{% extends 'home.html' %}
+
+{% block content %}
+<h2 class="text-center">车票查询</h2>
+<form action="{% url 'train_search' %}" method="get" class="form-inline text-center" style="margin-bottom: 20px;">
+    <div class="form-group">
+        <input type="text" name="start_place" class="form-control" placeholder="出发地" value="{{ start_place }}">
+    </div>
+    <div class="form-group">
+        <input type="text" name="end_place" class="form-control" placeholder="目的地" value="{{ end_place }}">
+    </div>
+    <div class="form-group">
+        <input type="date" name="date" class="form-control" value="{{ date }}">
+    </div>
+    <button type="submit" class="btn btn-primary">查询</button>
+</form>
+
+{% if trains %}
+    <table class="table table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>车次</th>
+                <th>出发站</th>
+                <th>到达站</th>
+                <th>出发时间</th>
+                <th>到达时间</th>
+                <th>硬座余票</th>
+                <th>软座余票</th>
+                <th>硬卧余票</th>
+                <th>软卧余票</th>
+                <th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for train in trains %}
+            <tr>
+                <td>{{ train.train_name }}</td>
+                <td>{{ train.start_place }}</td>
+                <td>{{ train.end_place }}</td>
+                <td>{{ train.start_time|date:"Y-m-d H:i" }}</td>
+                <td>{{ train.end_time|date:"Y-m-d H:i" }}</td>
+                <td>{{ train.seat_hard }}</td>
+                <td>{{ train.seat_soft }}</td>
+                <td>{{ train.sleeper_hard }}</td>
+                <td>{{ train.sleeper_soft }}</td>
+                <td>
+                    <a href="{% url 'buy_ticket' train.id %}" class="btn btn-sm btn-success">购票</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info">没有找到符合条件的车次。</div>
+{% endif %}
+{% endblock %}

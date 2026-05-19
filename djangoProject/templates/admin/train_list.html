@@ -1,0 +1,56 @@
+{% extends 'home.html' %}
+
+{% block content %}
+<h2 class="text-center">车次管理</h2>
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <button class="btn btn-sm btn-primary" data-toggle="collapse" data-target="#addForm">+ 新增车次</button>
+    </div>
+    <div id="addForm" class="panel-body collapse">
+        <form action="{% url 'admin_train_list' %}" method="post">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-3"><input type="text" name="train_name" class="form-control" placeholder="车次编号" required></div>
+                <div class="col-md-3"><input type="text" name="start_place" class="form-control" placeholder="出发站" required></div>
+                <div class="col-md-3"><input type="text" name="end_place" class="form-control" placeholder="到达站" required></div>
+                <div class="col-md-3"><input type="datetime-local" name="start_time" class="form-control" required></div>
+                <div class="col-md-3"><input type="datetime-local" name="end_time" class="form-control" required></div>
+                <div class="col-md-3"><input type="number" name="seat_hard" class="form-control" placeholder="硬座余量"></div>
+                <div class="col-md-3"><input type="number" name="seat_soft" class="form-control" placeholder="软座余量"></div>
+                <div class="col-md-3"><input type="number" name="sleeper_hard" class="form-control" placeholder="硬卧余量"></div>
+                <div class="col-md-3"><input type="number" name="sleeper_soft" class="form-control" placeholder="软卧余量"></div>
+            </div>
+            <button type="submit" class="btn btn-success" style="margin-top: 10px;">保存</button>
+        </form>
+    </div>
+</div>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr><th>ID</th><th>车次</th><th>出发站</th><th>到达站</th><th>出发时间</th><th>到达时间</th><th>硬座</th><th>软座</th><th>硬卧</th><th>软卧</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+        {% for train in trains %}
+        <tr>
+            <form action="{% url 'admin_train_list' %}" method="post">
+                {% csrf_token %}
+                <td>{{ train.id }}<input type="hidden" name="train_id" value="{{ train.id }}"></td>
+                <td><input type="text" name="train_name" value="{{ train.train_name }}" class="form-control input-sm"></td>
+                <td><input type="text" name="start_place" value="{{ train.start_place }}" class="form-control input-sm"></td>
+                <td><input type="text" name="end_place" value="{{ train.end_place }}" class="form-control input-sm"></td>
+                <td><input type="datetime-local" name="start_time" value="{{ train.start_time|date:'Y-m-d\TH:i' }}" class="form-control input-sm"></td>
+                <td><input type="datetime-local" name="end_time" value="{{ train.end_time|date:'Y-m-d\TH:i' }}" class="form-control input-sm"></td>
+                <td><input type="number" name="seat_hard" value="{{ train.seat_hard }}" class="form-control input-sm"></td>
+                <td><input type="number" name="seat_soft" value="{{ train.seat_soft }}" class="form-control input-sm"></td>
+                <td><input type="number" name="sleeper_hard" value="{{ train.sleeper_hard }}" class="form-control input-sm"></td>
+                <td><input type="number" name="sleeper_soft" value="{{ train.sleeper_soft }}" class="form-control input-sm"></td>
+                <td>
+                    <button type="submit" class="btn btn-xs btn-primary">更新</button>
+                    <a href="{% url 'admin_train_delete' train.id %}" class="btn btn-xs btn-danger" onclick="return confirm('确定删除该车次吗？')">删除</a>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

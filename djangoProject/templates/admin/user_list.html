@@ -1,0 +1,42 @@
+{% extends 'home.html' %}
+
+{% block content %}
+<h2 class="text-center">用户管理</h2>
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>ID</th><th>用户名</th><th>姓名</th><th>身份证</th><th>手机号</th><th>注册时间</th><th>状态</th><th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.id_card }}</td>
+            <td>{{ u.phone }}</td>
+            <td>{{ u.date_joined|date:"Y-m-d H:i" }}</td>
+            <td>
+                {% if u.status %}
+                    <span class="label label-danger">已封号</span>
+                {% else %}
+                    <span class="label label-success">正常</span>
+                {% endif %}
+            </td>
+            <td>
+                <form method="post" style="display: inline-block;">
+                    {% csrf_token %}
+                    <input type="hidden" name="user_id" value="{{ u.id }}">
+                    {% if u.status %}
+                        <button type="submit" name="action" value="unban" class="btn btn-xs btn-success">解封</button>
+                    {% else %}
+                        <button type="submit" name="action" value="ban" class="btn btn-xs btn-danger">封号</button>
+                    {% endif %}
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

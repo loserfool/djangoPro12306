@@ -1,0 +1,21 @@
+# PyCharm配置文件，不需要上传
+.idea/
+
+# Python编译缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Django数据库文件
+db.sqlite3
+db.sqlite3-journal
+
+# 虚拟环境
+env/
+venv/
+*.env
+.env
+
+# 日志文件
+*.log

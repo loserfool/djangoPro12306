@@ -1,0 +1,32 @@
+{% extends 'home.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 col-md-offset-3">
+        <h2 class="text-center">确认购票</h2>
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <strong>{{ train.train_name }}</strong> ({{ train.start_place }} → {{ train.end_place }})
+            </div>
+            <div class="panel-body">
+                <p>出发时间：{{ train.start_time|date:"Y-m-d H:i" }}</p>
+                <p>到达时间：{{ train.end_time|date:"Y-m-d H:i" }}</p>
+                <form action="{% url 'buy_ticket' train.id %}" method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label>座位类型</label>
+                        <select name="seat_type" class="form-control" required>
+                            <option value="1">硬座（¥100）余票：{{ train.seat_hard }}</option>
+                            <option value="2">软座（¥150）余票：{{ train.seat_soft }}</option>
+                            <option value="3">硬卧（¥200）余票：{{ train.sleeper_hard }}</option>
+                            <option value="4">软卧（¥300）余票：{{ train.sleeper_soft }}</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">提交订单</button>
+                    <a href="{% url 'train_search' %}" class="btn btn-default btn-block">返回查询</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
